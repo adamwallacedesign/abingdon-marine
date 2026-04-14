@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abingdon Marine Carpentry — Boatbuilding & Restoration · Falmouth, Cornwall</title>
+<meta name="description" content="Abingdon Marine Carpentry — traditional and bespoke boatbuilding, restoration and marine carpentry in Falmouth, Cornwall. Fully insured, free storage whilst work is underway." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --ink:        #0b1f33;
+    --ink-soft:   #1a3148;
+    --slate:      #425a72;
+    --paper:      #fbf9f5;
+    --paper-warm: #f3eee6;
+    --grey-100:   #ecebe7;
+    --grey-200:   #d9d6cf;
+    --grey-500:   #7d7a72;
+    --grey-700:   #4a4841;
+    --brass:      #b58a46;
+    --brass-deep: #8f6a2e;
+    --copper:     #c27a4a;
+    --cream:      #ebe2cf;
+    --white:      #ffffff;
+
+    --radius-sm:  2px;
+    --radius-md:  4px;
+
+    --container:  1280px;
+
+    --ease:       cubic-bezier(.22,.61,.36,1);
+    --ease-slow:  cubic-bezier(.16,.84,.32,1);
+
+    --font-display: 'Fraunces', 'Times New Roman', serif;
+    --font-body:    'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  /* -------------------- Typography -------------------- */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+  }
+  p { margin: 0 0 1em; }
+
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brass-deep);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--brass);
+    display: inline-block;
+  }
+
+  .serif-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* -------------------- Navigation -------------------- */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(251, 249, 245, 0);
+    border-bottom: 1px solid transparent;
+    transition: background .45s var(--ease), border-color .45s var(--ease), backdrop-filter .45s var(--ease);
+  }
+  .nav.is-scrolled {
+    background: rgba(251, 249, 245, 0.92);
+    border-bottom-color: var(--grey-100);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+  }
+  .nav__inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .nav__brand {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    transition: color .35s var(--ease);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav__brand small {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border: 1px solid currentColor;
+    opacity: 0.8;
+  }
+  .nav.is-scrolled .nav__brand { color: var(--ink); }
+
+  .nav__links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  .nav__links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    position: relative;
+    padding: 6px 0;
+    transition: color .3s var(--ease);
+  }
+  .nav.is-scrolled .nav__links a { color: var(--ink); }
+  .nav__links a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: var(--brass);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform .4s var(--ease);
+  }
+  .nav__links a:hover::after { transform: scaleX(1); transform-origin: left center; }
+
+  .nav__toggle { display: none; }
+
+  /* -------------------- Hero -------------------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    width: 100%;
+    background: url("images/hero.jpg") center/cover no-repeat, #1a2634;
+    color: var(--white);
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom,
+      rgba(11,31,51,0.70) 0%,
+      rgba(11,31,51,0.50) 60%,
+      rgba(11,31,51,0.78) 100%);
+    z-index: 1;
+  }
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 140px 40px 80px;
+  }
+  .hero__logo {
+    width: 480px;
+    max-width: 85vw;
+    height: auto;
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: heroRise 1.2s var(--ease-slow) .15s forwards;
+  }
+  .hero__tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(17px, 2vw, 22px);
+    letter-spacing: 0.01em;
+    margin: 0 0 44px;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: heroRise 1.2s var(--ease-slow) .45s forwards;
+    font-variation-settings: "opsz" 144, "SOFT" 60;
+  }
+  .hero__tagline .dot {
+    display: inline-block;
+    width: 4px; height: 4px;
+    background: var(--brass);
+    border-radius: 50%;
+    margin: 0 14px 4px;
+    vertical-align: middle;
+  }
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 32px;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.7);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: heroRise 1.2s var(--ease-slow) .7s forwards;
+    transition: background .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease), transform .45s var(--ease);
+    overflow: hidden;
+    position: relative;
+  }
+  .hero__cta:hover {
+    background: var(--white);
+    color: var(--ink);
+    border-color: var(--white);
+    transform: translateY(-1px);
+  }
+  .hero__cta .arrow {
+    display: inline-block;
+    width: 14px; height: 1px;
+    background: currentColor;
+    position: relative;
+    transition: width .35s var(--ease);
+  }
+  .hero__cta .arrow::after {
+    content: "";
+    position: absolute;
+    right: 0; top: 50%;
+    width: 6px; height: 6px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .hero__cta:hover .arrow { width: 22px; }
+
+  .hero__meta {
+    position: absolute;
+    bottom: 32px;
+    left: 0; right: 0;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    z-index: 2;
+    opacity: 0;
+    animation: heroRise 1.4s var(--ease-slow) 1s forwards;
+  }
+  .hero__meta small { display: block; font-size: 10px; opacity: 0.65; letter-spacing: 0.3em; margin-bottom: 4px; }
+  .hero__scroll {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero__scroll-line {
+    width: 1px; height: 38px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.7), transparent);
+    animation: scrollPulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes heroRise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(0.4); opacity: 0.4; transform-origin: top; }
+    50%      { transform: scaleY(1); opacity: 1; }
+  }
+
+  /* -------------------- Section scaffolding -------------------- */
+  section { position: relative; }
+  .section {
+    padding: 140px 0;
+  }
+  .section--warm { background: var(--paper-warm); }
+  .section--ink  { background: var(--ink); color: var(--paper); }
+
+  .section__head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    margin-bottom: 90px;
+    align-items: end;
+  }
+  .section__title {
+    font-size: clamp(40px, 5.2vw, 74px);
+    letter-spacing: -0.03em;
+    font-weight: 500;
+  }
+  .section__title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--brass-deep);
+  }
+  .section--ink .section__title em { color: var(--brass); }
+  .section__lede {
+    font-size: 18px;
+    max-width: 540px;
+    color: var(--grey-700);
+    line-height: 1.65;
+  }
+  .section--ink .section__lede { color: rgba(251,249,245,0.75); }
+
+  /* -------------------- Marquee / strip -------------------- */
+  .strip {
+    border-top: 1px solid var(--grey-100);
+    border-bottom: 1px solid var(--grey-100);
+    overflow: hidden;
+    background: var(--paper);
+    padding: 22px 0;
+  }
+  .strip__track {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: marquee 40s linear infinite;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .strip__track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 60px;
+  }
+  .strip__track span::after {
+    content: "✦";
+    font-style: normal;
+    color: var(--brass);
+    font-size: 14px;
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  /* -------------------- Services -------------------- */
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--grey-100);
+    border: 1px solid var(--grey-100);
+  }
+  .service {
+    background: var(--paper);
+    padding: 56px 44px 56px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-height: 440px;
+    transition: background .5s var(--ease);
+  }
+  .service:hover { background: var(--white); }
+  .service__num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--brass-deep);
+    letter-spacing: 0.08em;
+  }
+  .service__title {
+    font-size: 34px;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    max-width: 10ch;
+  }
+  .service__body {
+    color: var(--grey-700);
+    font-size: 15.5px;
+    line-height: 1.7;
+    margin: 0;
+    flex: 1;
+  }
+  .service__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--grey-100);
+    padding-top: 20px;
+    font-size: 13px;
+    color: var(--grey-500);
+    display: grid;
+    gap: 8px;
+  }
+  .service__list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0.04em;
+  }
+  .service__list li::before {
+    content: "";
+    width: 5px; height: 5px;
+    background: var(--brass);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* -------------------- About -------------------- */
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 100px;
+    align-items: start;
+  }
+  .about__visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--paper-warm);
+  }
+  .about__visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    z-index: 0;
+    transition: transform 1.2s var(--ease-slow);
+  }
+  .about__visual:hover img { transform: scale(1.03); }
+  .about__visual::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(251,249,245,0.55);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .about__visual::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,31,51,0.05) 0%, rgba(11,31,51,0.15) 55%, rgba(11,31,51,0.65) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .about__visual-mark {
+    position: absolute;
+    left: 40px;
+    bottom: 92px;
+    right: 40px;
+    text-align: left;
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--paper);
+    z-index: 3;
+    letter-spacing: -0.02em;
+    text-shadow: 0 1px 20px rgba(0,0,0,0.25);
+  }
+  .about__visual-mark .big {
+    display: block;
+    font-size: clamp(36px, 3.6vw, 48px);
+    line-height: 1;
+    font-weight: 500;
+  }
+  .about__visual-mark .big em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--brass);
+  }
+  .about__visual-mark .sub {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-weight: 500;
+  }
+  .about__visual-badge {
+    position: absolute;
+    bottom: 40px; left: 40px; right: 40px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(251,249,245,0.35);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(251,249,245,0.85);
+    font-weight: 500;
+    z-index: 3;
+  }
+
+  .about__body { padding-top: 10px; }
+  .about__title {
+    font-size: clamp(36px, 4.4vw, 60px);
+    margin: 18px 0 28px;
+    font-weight: 500;
+  }
+  .about__title em { font-style: italic; color: var(--brass-deep); font-weight: 400; }
+  .about__text p {
+    color: var(--grey-700);
+    font-size: 17px;
+    line-height: 1.75;
+    margin-bottom: 1.2em;
+  }
+  .about__text p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 3.6em;
+    float: left;
+    line-height: 0.9;
+    padding: 8px 14px 0 0;
+    color: var(--ink);
+  }
+
+  .credits {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--grey-100);
+  }
+  .credit__label {
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--brass-deep);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .credit__name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  /* -------------------- Our Work -------------------- */
+  .work__caption {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(22px, 2.4vw, 30px);
+    color: rgba(251,249,245,0.85);
+    max-width: 640px;
+    margin: 0 0 72px;
+  }
+  .masonry {
+    column-count: 3;
+    column-gap: 20px;
+  }
+  .tile {
+    break-inside: avoid;
+    margin: 0 0 20px;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink-soft);
+    transition: transform .6s var(--ease);
+    cursor: pointer;
+  }
+  .tile:hover { transform: translateY(-4px); }
+  .tile__art {
+    width: 100%;
+    display: block;
+    position: relative;
+    isolation: isolate;
+  }
+  .tile__art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.55) 100%);
+    opacity: 0;
+    transition: opacity .5s var(--ease);
+  }
+  .tile:hover .tile__art::after { opacity: 1; }
+
+  /* procedurally generated placeholder art */
+  .tile--a .tile__art { aspect-ratio: 4/5; background:
+      radial-gradient(ellipse at 20% 20%, rgba(255,255,255,0.12), transparent 50%),
+      linear-gradient(160deg, #3d4f61 0%, #1a2a3b 55%, #0b1620 100%); }
+  .tile--b .tile__art { aspect-ratio: 4/3; background:
+      linear-gradient(170deg, #c8a878 0%, #8f6a2e 100%); }
+  .tile--c .tile__art { aspect-ratio: 1/1; background:
+      repeating-linear-gradient(45deg, #eadfc9 0 22px, #d7c9ad 22px 44px); }
+  .tile--d .tile__art { aspect-ratio: 3/4; background:
+      radial-gradient(circle at 70% 30%, rgba(194,122,74,0.4), transparent 55%),
+      linear-gradient(200deg, #2b3e52 0%, #0d1a26 100%); }
+  .tile--e .tile__art { aspect-ratio: 5/4; background:
+      linear-gradient(135deg, #e3d7bf 0%, #c8a878 65%, #8f6a2e 100%); }
+  .tile--f .tile__art { aspect-ratio: 4/5; background:
+      linear-gradient(175deg, #0b1f33 0%, #1a3148 45%, #425a72 100%); }
+  .tile--g .tile__art { aspect-ratio: 1/1; background:
+      radial-gradient(ellipse at 70% 60%, rgba(181,138,70,0.35), transparent 50%),
+      linear-gradient(155deg, #f3eee6 0%, #d7c9ad 100%); }
+  .tile--h .tile__art { aspect-ratio: 3/4; background:
+      repeating-linear-gradient(90deg, #152535 0 3px, #0b1f33 3px 38px); }
+  .tile--i .tile__art { aspect-ratio: 4/3; background:
+      linear-gradient(145deg, #b58a46 0%, #c27a4a 100%); }
+
+  .tile__label {
+    position: absolute;
+    left: 20px; bottom: 18px;
+    right: 20px;
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+    transform: translateY(8px);
+    opacity: 0;
+    transition: transform .45s var(--ease) .05s, opacity .45s var(--ease);
+    z-index: 1;
+  }
+  .tile__label small {
+    display: block;
+    font-family: var(--font-body);
+    font-style: normal;
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+  .tile:hover .tile__label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* -------------------- Contact -------------------- */
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  .contact__info {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .contact__block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--grey-100);
+  }
+  .contact__block .label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--brass-deep);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .contact__block .value {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 26px;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .contact__block .value a { transition: color .3s var(--ease); }
+  .contact__block .value a:hover { color: var(--brass-deep); }
+  .contact__block .meta {
+    font-size: 15px;
+    color: var(--grey-700);
+    margin-top: 6px;
+  }
+
+  .contact__pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .pill {
+    border: 1px solid var(--grey-200);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey-700);
+    font-weight: 500;
+  }
+  .pill strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .form {
+    background: var(--white);
+    border: 1px solid var(--grey-100);
+    padding: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+  }
+  .form__title {
+    font-size: 32px;
+    letter-spacing: -0.025em;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .form__title em { font-style: italic; color: var(--brass-deep); font-weight: 400; }
+  .form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .field {
+    position: relative;
+  }
+  .field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--grey-500);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--grey-200);
+    background: transparent;
+    padding: 10px 0 14px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--ink);
+    transition: border-color .3s var(--ease);
+    outline: none;
+    border-radius: 0;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.55;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-color: var(--ink);
+  }
+
+  .btn-solid {
+    align-self: flex-start;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 16px 32px;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    transition: background .35s var(--ease), transform .35s var(--ease);
+  }
+  .btn-solid:hover { background: var(--brass-deep); transform: translateY(-1px); }
+  .btn-solid .arrow {
+    display: inline-block;
+    width: 16px; height: 1px;
+    background: currentColor;
+    position: relative;
+  }
+  .btn-solid .arrow::after {
+    content: "";
+    position: absolute;
+    right: 0; top: 50%;
+    width: 6px; height: 6px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  /* -------------------- Footer -------------------- */
+  .footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 0 32px;
+  }
+  .footer__inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(251,249,245,0.12);
+  }
+  .footer__brand {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 48px;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+  .footer__brand em { font-style: italic; color: var(--brass); font-weight: 400; }
+  .footer__tag {
+    margin-top: 16px;
+    font-size: 14px;
+    color: rgba(251,249,245,0.65);
+    max-width: 320px;
+    line-height: 1.6;
+  }
+  .footer__col h4 {
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .footer__col ul {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer__col a {
+    font-size: 15px;
+    color: rgba(251,249,245,0.8);
+    transition: color .3s var(--ease);
+  }
+  .footer__col a:hover { color: var(--white); }
+
+  .footer__bottom {
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(251,249,245,0.5);
+  }
+  .footer__bottom .dot {
+    display: inline-block;
+    width: 4px; height: 4px;
+    background: var(--brass);
+    border-radius: 50%;
+    margin: 0 10px 3px;
+    vertical-align: middle;
+  }
+
+  .social {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .social a {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(251,249,245,0.25);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease);
+  }
+  .social a:hover {
+    background: var(--brass);
+    border-color: var(--brass);
+    color: var(--ink);
+  }
+  .social svg {
+    width: 15px; height: 15px;
+  }
+
+  /* -------------------- Reveal -------------------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s var(--ease-slow), transform 1s var(--ease-slow);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal--delay-1 { transition-delay: 0.08s; }
+  .reveal--delay-2 { transition-delay: 0.18s; }
+  .reveal--delay-3 { transition-delay: 0.28s; }
+  .reveal--delay-4 { transition-delay: 0.38s; }
+
+  /* -------------------- Responsive -------------------- */
+  @media (max-width: 1024px) {
+    .section { padding: 100px 0; }
+    .section__head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 60px; }
+    .services__grid { grid-template-columns: 1fr; }
+    .about__grid { grid-template-columns: 1fr; gap: 60px; }
+    .about__visual { max-width: 520px; }
+    .masonry { column-count: 2; }
+    .contact__grid { grid-template-columns: 1fr; gap: 50px; }
+    .footer__inner { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .container, .nav__inner, .hero__inner, .hero__meta { padding-left: 24px; padding-right: 24px; }
+    .hero__logo { width: 360px; }
+
+    .nav__links {
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: var(--paper);
+      flex-direction: column;
+      padding: 24px 40px 36px;
+      gap: 18px;
+      border-bottom: 1px solid var(--grey-100);
+      transform: translateY(-120%);
+      transition: transform .5s var(--ease);
+    }
+    .nav__links.is-open { transform: translateY(0); }
+    .nav__links a { color: var(--ink) !important; font-size: 15px; }
+
+    .nav__toggle {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 0;
+    }
+    .nav__toggle span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--white);
+      transition: background .3s var(--ease), transform .3s var(--ease), opacity .3s var(--ease);
+    }
+    .nav.is-scrolled .nav__toggle span { background: var(--ink); }
+    .nav__toggle.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav__toggle.is-open span:nth-child(2) { opacity: 0; }
+    .nav__toggle.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .hero__meta { position: static; padding-top: 30px; flex-direction: column; gap: 18px; align-items: flex-start; }
+    .hero__scroll { display: none; }
+
+    .section__title { font-size: 38px; }
+    .service { padding: 44px 30px; min-height: 0; }
+    .credits { grid-template-columns: 1fr; gap: 18px; }
+    .masonry { column-count: 1; }
+    .form { padding: 30px 24px; }
+    .form__row { grid-template-columns: 1fr; }
+    .footer__inner { grid-template-columns: 1fr; gap: 40px; padding-bottom: 40px; }
+    .footer__brand { font-size: 36px; }
+    .footer__bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#home" class="nav__brand">
+      Abingdon <span style="font-style: italic; font-weight: 400; color: var(--brass);">Marine</span>
+      <small>EST. 2008</small>
+    </a>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Our Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="hero__inner">
+    <img src="images/logo.png" alt="Abingdon Marine Carpentry" class="hero__logo" />
+    <p class="hero__tagline">Boatbuilding &amp; Restoration<span class="dot"></span>Falmouth, Cornwall</p>
+    <a href="#contact" class="hero__cta">
+      Get In Touch <span class="arrow"></span>
+    </a>
+  </div>
+  <div class="hero__meta">
+    <div>
+      <small>Workshop</small>
+      Trenoweth, Mabe Burnthouse
+    </div>
+    <div class="hero__scroll">
+      <small>Scroll</small>
+      <span class="hero__scroll-line"></span>
+    </div>
+    <div style="text-align: right;">
+      <small>Craft Since</small>
+      Two Thousand &amp; Eight
+    </div>
+  </div>
+</header>
+
+<!-- ============ MARQUEE STRIP ============ -->
+<div class="strip" aria-hidden="true">
+  <div class="strip__track">
+    <span>Traditional Boatbuilding</span>
+    <span>Sympathetic Restoration</span>
+    <span>Bespoke Marine Carpentry</span>
+    <span>Fully Insured</span>
+    <span>Cutty Sark · HMS Warrior · HMS Victory</span>
+    <span>Traditional Boatbuilding</span>
+    <span>Sympathetic Restoration</span>
+    <span>Bespoke Marine Carpentry</span>
+    <span>Fully Insured</span>
+    <span>Cutty Sark · HMS Warrior · HMS Victory</span>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section__head">
+      <div class="reveal">
+        <span class="eyebrow">What We Do</span>
+      </div>
+      <h2 class="section__title reveal reveal--delay-1">
+        Craft measured in <em>decades</em>, not deadlines.
+      </h2>
+    </div>
+
+    <div class="services__grid reveal reveal--delay-2">
+      <article class="service">
+        <span class="service__num">01 — Craft</span>
+        <h3 class="service__title">New Build</h3>
+        <p class="service__body">
+          Hand-built wooden boats from lines plan to launch. Honest timbers, traditional joinery, and the patience required to raise a hull that owes nothing to shortcuts.
+        </p>
+        <ul class="service__list">
+          <li>Clinker &amp; carvel construction</li>
+          <li>Steam bending &amp; laminating</li>
+          <li>Deck &amp; coaming fit-out</li>
+        </ul>
+      </article>
+
+      <article class="service">
+        <span class="service__num">02 — Revive</span>
+        <h3 class="service__title">Restoration &amp; Repair</h3>
+        <p class="service__body">
+          Sympathetic restoration of classic and working vessels — planks, ribs, transoms and beam shelves replaced with matched timbers, preserving the character of the original.
+        </p>
+        <ul class="service__list">
+          <li>Full &amp; part re-plank</li>
+          <li>Rib, keel &amp; transom repair</li>
+          <li>Survey-led remedial work</li>
+        </ul>
+      </article>
+
+      <article class="service">
+        <span class="service__num">03 — Bespoke</span>
+        <h3 class="service__title">Bespoke Carpentry</h3>
+        <p class="service__body">
+          One-off commissions for interiors, fit-outs and fine marine joinery — drawn, made and finished by hand to suit the boat, the use and the owner.
+        </p>
+        <ul class="service__list">
+          <li>Interior joinery &amp; cabinetry</li>
+          <li>Spars, tillers &amp; fittings</li>
+          <li>Custom repairs &amp; commissions</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section section--warm" id="about">
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__visual reveal">
+        <img src="images/kyle.jpg" alt="Kyle Abingdon at work on a wooden hull in the Trenoweth workshop" />
+        <div class="about__visual-mark">
+          <span class="big">Kyle <em>Abingdon</em></span>
+          <span class="sub">Master Shipwright</span>
+        </div>
+        <div class="about__visual-badge">
+          <span>Cornwall · UK</span>
+          <span>Since 2008</span>
+        </div>
+      </div>
+
+      <div class="about__body reveal reveal--delay-1">
+        <span class="eyebrow">A Short Story</span>
+        <h2 class="about__title">
+          Twenty-seven years at the bench &mdash; <em>and counting.</em>
+        </h2>
+        <div class="about__text">
+          <p>
+            I've been working with timber for twenty-seven years and, since 2008, with boats &mdash; wooden hulls, classic rigs and anything else that creaks, leaks or deserves a second life. My workshop sits at Trenoweth, just outside Falmouth, and most of what comes through the door is what I'd call honest work: proper joinery, proper repairs, done properly.
+          </p>
+          <p>
+            Over the years I've been fortunate to work on some of the most storied vessels in the country &mdash; the <span class="serif-italic">Cutty Sark</span>, <span class="serif-italic">HMS Warrior</span> and <span class="serif-italic">HMS Victory</span> among them. That kind of work teaches you patience and respect for the people who built these boats the first time around. I try to bring the same care to every project, whether it's a classic yacht restoration or a bespoke piece of cabinetry.
+          </p>
+          <p>
+            I'm fully insured, reliable and conscientious. Day rate is £30/hr, or we can agree a fixed price for specific jobs. Storage is free whilst your boat is being worked on &mdash; because nobody should have to pay rent on their own boat whilst I'm fixing it.
+          </p>
+        </div>
+
+        <div class="credits">
+          <div>
+            <div class="credit__label">Heritage</div>
+            <div class="credit__name">Cutty Sark</div>
+          </div>
+          <div>
+            <div class="credit__label">Naval</div>
+            <div class="credit__name">HMS Warrior</div>
+          </div>
+          <div>
+            <div class="credit__label">Flagship</div>
+            <div class="credit__name">HMS Victory</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUR WORK ============ -->
+<section class="section section--ink" id="work">
+  <div class="container">
+    <div class="section__head">
+      <div class="reveal">
+        <span class="eyebrow" style="color: var(--brass);">Our Work</span>
+      </div>
+      <div>
+        <h2 class="section__title reveal reveal--delay-1">
+          A collection of <em>projects</em> worked on with passion.
+        </h2>
+        <p class="work__caption reveal reveal--delay-2">
+          From broken-backed classics to new-build commissions &mdash; a selection of vessels and pieces that have passed through the workshop.
+        </p>
+      </div>
+    </div>
+
+    <div class="masonry reveal reveal--delay-3">
+      <figure class="tile tile--a">
+        <div class="tile__art"></div>
+        <figcaption class="tile__label"><small>Restoration</small>Classic Sloop · Transom Rebuild</figcaption>
+      </figure>
+      <figure class="tile tile--b">
+        <div class="tile__art"></div>
+        <figcaption class="tile__label"><small>Bespoke</small>Brass-Fitted Helm Station</figcaption>
+      </figure>
+      <figure class="tile tile--c">
+        <div class="tile__art"></div>
+        <figcaption class="tile__label"><small>Joinery</small>Deck Planking · Oak &amp; Iroko</figcaption>
+      </figure>
+      <figure class="tile tile--d">
+        <div class="tile__art"></div>
+        <figcaption class="tile__label"><small>New Build</small>Clinker Tender</figcaption>
+      </figure>
+      <figure class="tile tile--e">
+        <div class="tile__art"></div>
+        <figcaption class="tile__label"><small>Interior</small>Saloon Cabinetry</figcaption>
+      </figure>
+      <figure class="tile tile--f">
+        <div class="tile__art"></div>
+        <figcaption class="tile__label"><small>Heritage</small>Naval Repair Programme</figcaption>
+      </figure>
+      <figure class="tile tile--g">
+        <div class="tile__art"></div>
+        <figcaption class="tile__label"><small>Rigging</small>Spar &amp; Mast Work</figcaption>
+      </figure>
+      <figure class="tile tile--h">
+        <div class="tile__art"></div>
+        <figcaption class="tile__label"><small>Repair</small>Full Re-Plank</figcaption>
+      </figure>
+      <figure class="tile tile--i">
+        <div class="tile__art"></div>
+        <figcaption class="tile__label"><small>Fit-Out</small>Coaming &amp; Trim</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section__head">
+      <div class="reveal">
+        <span class="eyebrow">Get In Touch</span>
+      </div>
+      <h2 class="section__title reveal reveal--delay-1">
+        Bring the boat &mdash; <em>or bring the plans.</em>
+      </h2>
+    </div>
+
+    <div class="contact__grid">
+      <div class="contact__info reveal">
+        <div class="contact__block">
+          <span class="label">Workshop</span>
+          <span class="value">Trenoweth, Mabe Burnthouse,<br/>Quarry, TR10 9HY</span>
+          <span class="meta">Falmouth, Cornwall · United Kingdom</span>
+        </div>
+
+        <div class="contact__block">
+          <span class="label">Telephone</span>
+          <span class="value"><a href="tel:+447737868421">07737&nbsp;868&nbsp;421</a></span>
+          <span class="meta">Best for a quick chat about your project</span>
+        </div>
+
+        <div class="contact__block">
+          <span class="label">Email</span>
+          <span class="value" style="font-size: 22px;"><a href="mailto:kyleabingdon@yahoo.co.uk">kyleabingdon@yahoo.co.uk</a></span>
+          <span class="meta">Send drawings, photos or a survey</span>
+        </div>
+
+        <div class="contact__block" style="border-bottom: none;">
+          <span class="label">Workshop Hours</span>
+          <span class="value" style="font-size: 22px;">Monday &ndash; Friday · 8am &ndash; 4pm</span>
+          <div class="contact__pill-row">
+            <span class="pill"><strong>£30</strong>&nbsp;/ hour</span>
+            <span class="pill">Fixed price on request</span>
+            <span class="pill">Free storage whilst in-works</span>
+            <span class="pill">Fully insured</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="form reveal reveal--delay-1" onsubmit="event.preventDefault(); this.querySelector('.form__ok').style.display='block'; this.reset();">
+        <h3 class="form__title">Tell me about <em>your boat.</em></h3>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-name">Your Name</label>
+            <input id="f-name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" required />
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-phone">Telephone</label>
+            <input id="f-phone" name="phone" type="tel" />
+          </div>
+          <div class="field">
+            <label for="f-type">Project</label>
+            <select id="f-type" name="type">
+              <option>New Build</option>
+              <option>Restoration &amp; Repair</option>
+              <option>Bespoke Carpentry</option>
+              <option>Survey / Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-msg">Brief</label>
+          <textarea id="f-msg" name="message" required placeholder="The boat, the work, the timescale…"></textarea>
+        </div>
+        <button type="submit" class="btn-solid">Send Enquiry <span class="arrow"></span></button>
+        <p class="form__ok" style="display:none; margin:0; color: var(--brass-deep); font-size: 14px;">Thanks &mdash; I'll be in touch shortly.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__brand">Abingdon<br/><em>Marine</em> Carpentry</div>
+        <p class="footer__tag">Traditional boatbuilding, sympathetic restoration and bespoke marine carpentry &mdash; Falmouth, Cornwall.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Visit</h4>
+        <ul>
+          <li>Trenoweth, Mabe Burnthouse</li>
+          <li>Quarry, TR10 9HY</li>
+          <li>Mon &ndash; Fri · 8am &ndash; 4pm</li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+447737868421">07737 868 421</a></li>
+          <li><a href="mailto:kyleabingdon@yahoo.co.uk">kyleabingdon@yahoo.co.uk</a></li>
+        </ul>
+        <div class="social" style="margin-top: 22px;">
+          <a href="https://www.facebook.com/abingdon.marine" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.5 1.6-1.5h1.7V3.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.7v8h3.3z"/></svg>
+          </a>
+          <a href="http://www.instagram.com/kylost" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div>© <span id="year"></span> Abingdon Marine Carpentry<span class="dot"></span>All Rights Reserved</div>
+      <div>Built by Hand<span class="dot"></span>In Cornwall</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav background on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 40) nav.classList.add('is-scrolled');
+    else nav.classList.remove('is-scrolled');
+  };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('is-open');
+    links.classList.toggle('is-open');
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    toggle.classList.remove('is-open');
+    links.classList.remove('is-open');
+  }));
+
+  // Intersection Observer reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Dynamic year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
